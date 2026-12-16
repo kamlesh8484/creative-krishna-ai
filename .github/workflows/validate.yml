@@ -1,0 +1,23 @@
+name: Validate UXP foundation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Validate manifest JSON
+        run: python -m json.tool manifest.json > /dev/null
+      - name: Check required project files
+        run: |
+          test -f index.html
+          test -f src/main.js
+          test -f styles/studio.css
+          test -f docs/COMPATIBILITY.md
+          test -f docs/ROADMAP.md
