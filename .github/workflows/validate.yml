@@ -1,4 +1,4 @@
-name: Validate UXP foundation
+name: Validate Creative Krishna AI
 
 on:
   push:
@@ -12,8 +12,14 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
       - name: Validate manifest JSON
         run: python -m json.tool manifest.json > /dev/null
+      - name: Check JavaScript syntax
+        run: node --check src/main.js
       - name: Check required project files
         run: |
           test -f index.html
@@ -21,3 +27,4 @@ jobs:
           test -f styles/studio.css
           test -f docs/COMPATIBILITY.md
           test -f docs/ROADMAP.md
+          test -f docs/TESTING.md
