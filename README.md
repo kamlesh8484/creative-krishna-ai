@@ -1,56 +1,52 @@
 # Creative Krishna AI – Pro Studio
 
-A modular Adobe Premiere Pro UXP extension concept focused on fast, non-destructive editing workflows through a compact radial tool launcher.
+A Premiere Pro UXP panel with eight focused editing studios and a premium dark interface.
 
-> **Status: Foundation / compatibility research.** This repository does not claim that every planned feature is implemented. Each tool will be marked Working, Prototype, Not Yet Implemented, or Requires External Engine.
+## Current build: 0.2.0
 
-## Planned studios
+### Working integrations in this build
+- Connect to the active Premiere Pro project.
+- Read the active sequence name, frame rate, video-track count, audio-track count, and duration.
+- Refresh project and sequence information.
+- Add a comment marker at the current playhead position through a Premiere undoable transaction.
+- Save the active Premiere project.
+- Export the current sequence frame as a PNG through Premiere's exporter.
+- Select and inspect a local .cube LUT file (metadata inspection only; it does not apply the LUT).
 
-1. AI Mask
-2. Color Studio
-3. LUT Studio
-4. Sequence Studio
-5. Matte Studio
-6. Effects Studio
-7. Audio Studio
-8. Export Studio
+### Studio status
+| Studio | Current status |
+|---|---|
+| Sequence Studio | Working: sequence inspection and marker creation |
+| Export Studio | Working: save project and export current frame PNG |
+| LUT Studio | Working: local .cube inspection; applying LUT is not enabled |
+| Color Studio | Workflow guide; no Lumetri writes |
+| Matte Studio | Prototype; no matte generation |
+| Effects Studio | Prototype; no effect insertion or parameter writes |
+| Audio Studio | Prototype; no audio analysis or processing |
+| AI Mask Studio | Requires an external segmentation/inference engine |
 
 ## Important interaction constraint
 
-The desired gesture is **hold Ctrl + right mouse button**, move toward one of eight radial segments, then release to select. Global mouse interception is not assumed. The implementation must first confirm what the target Premiere Pro UXP version actually permits. If the host API does not support this gesture, the project will use a documented, supported activation mechanism while retaining the radial-wheel interaction.
+The desired global gesture is Ctrl + right mouse button with radial selection. This build does not intercept global mouse input. Premiere UXP's documented panel and command model is used instead. Keyboard shortcut support and global mouse hooks must not be claimed unless Adobe documents and the target host supports them.
 
-## Development principles
+## Safety and design
+- Premiere project changes are only triggered by explicit user actions.
+- Marker creation uses Premiere's transaction mechanism and can be undone in Premiere.
+- The panel does not silently change clip effects, Lumetri settings, audio, or export presets.
+- Unsupported features are labeled honestly; there are no fake AI results.
 
-- Use only documented Premiere Pro UXP APIs.
-- Do not fake AI processing or claim unsupported host operations.
-- Preview before applying changes wherever possible.
-- Prefer non-destructive workflows and provide undo/reset paths.
-- Keep the interface compact; avoid a persistent dashboard.
-- Clearly label incomplete features and external-engine dependencies.
+## Install for development
+1. Download or clone this repository.
+2. Open Premiere Pro and enable UXP Developer Mode (restart Premiere after changing it).
+3. Open UXP Developer Tool and add this repository's `manifest.json`.
+4. Click Load or Load & Watch.
+5. In Premiere, open the panel from Window → UXP Plugins.
 
-## Repository structure
+## Important validation note
 
-```
-manifest.json
-index.html
-src/
-  main.js
-  radial/
-  premiere/
-  panels/
-  tools/
-styles/
-docs/
-tests/
-.github/workflows/
-```
+This code has been committed to GitHub but still requires local testing against the user's exact Premiere Pro and UXP Developer Tool versions. Do not treat it as release-certified until all manual tests pass.
 
-The structure will be expanded as host compatibility is verified.
-
-## Development
-
-See [docs/ROADMAP.md](docs/ROADMAP.md) and [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
-
-## License
-
-License to be selected before public distribution.
+## Adobe references
+- [Understanding UXP APIs](https://developer.adobe.com/premiere-pro/uxp/resources/fundamentals/apis/)
+- [Adobe Premiere Pro UXP samples](https://github.com/AdobeDocs/uxp-premiere-pro-samples)
+- [Premiere DOM APIs](https://developer.adobe.com/premiere-pro/uxp/resources/fundamentals/dom-apis/)
