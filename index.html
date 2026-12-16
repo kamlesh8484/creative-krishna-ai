@@ -1,5 +1,5 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,49 +7,46 @@
   <link rel="stylesheet" href="styles/studio.css">
 </head>
 <body>
-  <main class="shell">
+  <main class="app-shell">
     <header class="topbar">
       <div class="brand-mark">CK</div>
-      <div class="brand-copy">
-        <p class="eyebrow">CREATIVE TOOLKIT</p>
-        <h1>Krishna <span>AI</span></h1>
-      </div>
-      <span class="version">0.1.0</span>
+      <div class="brand-copy"><p class="eyebrow">CREATIVE TOOLKIT</p><h1>Krishna <span>AI</span></h1></div>
+      <div class="version">PRO STUDIO <b>0.2.0</b></div>
     </header>
 
-    <section class="intro">
-      <p class="eyebrow">PRO STUDIO</p>
-      <h2>Choose your next move.</h2>
-      <p class="muted">Eight focused editing studios. Select a tool to inspect its current capability.</p>
+    <section class="hero">
+      <div><p class="eyebrow">PREMIERE PRO WORKSPACE</p><h2>Make every frame count.</h2><p class="muted">A focused toolkit for your editing workflow.</p></div>
+      <div class="host-pill"><i id="host-dot"></i><span id="host-state">Connecting to Premiere…</span></div>
     </section>
 
-    <section class="wheel-wrap" aria-label="Editing studios">
-      <div class="wheel" id="wheel">
-        <button class="tool" data-tool="AI Mask" style="--i:0"><span class="tool-icon">◈</span><span>AI Mask</span></button>
-        <button class="tool" data-tool="Color Studio" style="--i:1"><span class="tool-icon">◉</span><span>Color</span></button>
-        <button class="tool" data-tool="LUT Studio" style="--i:2"><span class="tool-icon">▧</span><span>LUT</span></button>
-        <button class="tool" data-tool="Sequence Studio" style="--i:3"><span class="tool-icon">▤</span><span>Sequence</span></button>
-        <button class="tool" data-tool="Matte Studio" style="--i:4"><span class="tool-icon">◐</span><span>Matte</span></button>
-        <button class="tool" data-tool="Effects Studio" style="--i:5"><span class="tool-icon">✧</span><span>Effects</span></button>
-        <button class="tool" data-tool="Audio Studio" style="--i:6"><span class="tool-icon">♫</span><span>Audio</span></button>
-        <button class="tool" data-tool="Export Studio" style="--i:7"><span class="tool-icon">⇧</span><span>Export</span></button>
-        <div class="wheel-core"><span class="core-orbit"></span><strong>CK</strong><small>STUDIO</small></div>
-      </div>
+    <section class="project-strip">
+      <div><span class="mini-label">ACTIVE PROJECT</span><strong id="project-name">Not connected</strong></div>
+      <div><span class="mini-label">ACTIVE SEQUENCE</span><strong id="sequence-name">No sequence</strong></div>
+      <button class="icon-button" id="refresh-project" title="Refresh project information">↻</button>
     </section>
 
-    <section class="detail" id="detail" aria-live="polite">
-      <div>
-        <p class="eyebrow" id="tool-status">INTERACTION PREVIEW</p>
-        <h3 id="tool-title">Select a studio</h3>
-        <p class="muted" id="tool-description">Choose one of the eight tools above. This build demonstrates the interface only; editing actions are not enabled yet.</p>
-      </div>
-      <span class="status-pill">Prototype</span>
+    <nav class="studio-nav" id="studio-nav" aria-label="Studios">
+      <button class="nav-item active" data-studio="sequence"><span>▤</span>Sequence</button>
+      <button class="nav-item" data-studio="color"><span>◉</span>Color</button>
+      <button class="nav-item" data-studio="lut"><span>▧</span>LUT</button>
+      <button class="nav-item" data-studio="matte"><span>◐</span>Matte</button>
+      <button class="nav-item" data-studio="effects"><span>✧</span>Effects</button>
+      <button class="nav-item" data-studio="audio"><span>♫</span>Audio</button>
+      <button class="nav-item" data-studio="mask"><span>◈</span>AI Mask</button>
+      <button class="nav-item" data-studio="export"><span>⇧</span>Export</button>
+    </nav>
+
+    <section class="studio-card">
+      <div class="studio-heading"><div><p class="eyebrow" id="studio-kicker">STUDIO 01 / TIMELINE</p><h2 id="studio-title">Sequence Studio</h2></div><span class="status-chip live" id="studio-status">CONNECTED TO PREMIERE</span></div>
+      <p class="studio-description" id="studio-description">Inspect the active sequence and perform safe timeline utilities.</p>
+      <div id="studio-content" class="studio-content"></div>
     </section>
 
-    <footer>
-      <span>NON-DESTRUCTIVE BY DESIGN</span>
-      <span>PREMIERE PRO UXP</span>
-    </footer>
+    <section class="activity-card">
+      <div class="activity-heading"><span class="eyebrow">ACTIVITY LOG</span><button id="clear-log" class="text-button">Clear</button></div>
+      <div id="activity-log" role="log" aria-live="polite"><p class="log-line muted">Studio ready. Connect to an open Premiere project.</p></div>
+    </section>
+    <footer><span>CREATIVE KRISHNA AI</span><span>NON-DESTRUCTIVE WORKFLOW • UXP</span></footer>
   </main>
   <script src="src/main.js"></script>
 </body>
