@@ -219,3 +219,22 @@ function init() {
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
 else init();
+
+
+// Register the manifest entrypoints so Premiere can open the panel and command.
+if (uxp && uxp.entrypoints) {
+  uxp.entrypoints.setup({
+    panels: {
+      proStudioPanel: {
+        show() {
+          log("Creative Krishna AI – Pro Studio panel opened.");
+        }
+      }
+    },
+    commands: {
+      aboutStudio() {
+        log("Creative Krishna AI – Pro Studio v0.2.0. Eight focused editing studios are available.");
+      }
+    }
+  });
+}
