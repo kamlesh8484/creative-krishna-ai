@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creative Krishna AI – Pro Studio</title>
+  <link rel="stylesheet" href="styles/studio.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand-mark">CK</div>
+      <div class="brand-copy">
+        <p class="eyebrow">CREATIVE TOOLKIT</p>
+        <h1>Krishna <span>AI</span></h1>
+      </div>
+      <span class="version">0.1.0</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">PRO STUDIO</p>
+      <h2>Choose your next move.</h2>
+      <p class="muted">Eight focused editing studios. Select a tool to inspect its current capability.</p>
+    </section>
+
+    <section class="wheel-wrap" aria-label="Editing studios">
+      <div class="wheel" id="wheel">
+        <button class="tool" data-tool="AI Mask" style="--i:0"><span class="tool-icon">◈</span><span>AI Mask</span></button>
+        <button class="tool" data-tool="Color Studio" style="--i:1"><span class="tool-icon">◉</span><span>Color</span></button>
+        <button class="tool" data-tool="LUT Studio" style="--i:2"><span class="tool-icon">▧</span><span>LUT</span></button>
+        <button class="tool" data-tool="Sequence Studio" style="--i:3"><span class="tool-icon">▤</span><span>Sequence</span></button>
+        <button class="tool" data-tool="Matte Studio" style="--i:4"><span class="tool-icon">◐</span><span>Matte</span></button>
+        <button class="tool" data-tool="Effects Studio" style="--i:5"><span class="tool-icon">✧</span><span>Effects</span></button>
+        <button class="tool" data-tool="Audio Studio" style="--i:6"><span class="tool-icon">♫</span><span>Audio</span></button>
+        <button class="tool" data-tool="Export Studio" style="--i:7"><span class="tool-icon">⇧</span><span>Export</span></button>
+        <div class="wheel-core"><span class="core-orbit"></span><strong>CK</strong><small>STUDIO</small></div>
+      </div>
+    </section>
+
+    <section class="detail" id="detail" aria-live="polite">
+      <div>
+        <p class="eyebrow" id="tool-status">INTERACTION PREVIEW</p>
+        <h3 id="tool-title">Select a studio</h3>
+        <p class="muted" id="tool-description">Choose one of the eight tools above. This build demonstrates the interface only; editing actions are not enabled yet.</p>
+      </div>
+      <span class="status-pill">Prototype</span>
+    </section>
+
+    <footer>
+      <span>NON-DESTRUCTIVE BY DESIGN</span>
+      <span>PREMIERE PRO UXP</span>
+    </footer>
+  </main>
+  <script src="src/main.js"></script>
+</body>
+</html>
