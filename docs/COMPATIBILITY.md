@@ -2,38 +2,47 @@
 
 Last reviewed: 2026-12-16
 
-## Verified from Adobe's public Premiere UXP documentation
+## Adobe API model
 
-- Premiere UXP uses manifest version 5.
-- The documented host identifier is `premierepro`.
-- The entrypoint model supports Commands and Panels.
-- Premiere's manifest documentation explicitly says keyboard shortcuts are not available in Premiere yet.
-- A command is invoked from Premiere's `Window > UXP Plugins` menu.
-- Panels are persistent, dockable interfaces.
-- Adobe's entrypoint guide notes that panel `hide()` and `destroy()` lifecycle hooks are not working as expected yet in Premiere.
+Adobe documents two complementary API groups:
+- UXP Core APIs for UI, file access, network requests, and general plugin functionality.
+- Premiere DOM APIs, imported with `require("premierepro")`, for projects, sequences, tracks, markers, effects, and exports.
 
-Sources:
-- https://developer.adobe.com/premiere-pro/uxp/plugins/concepts/manifest/
-- https://developer.adobe.com/premiere-pro/uxp/plugins/concepts/entrypoints/
-- https://developer.adobe.com/premiere-pro/uxp/plugins/concepts/panels-and-commands/
+Premiere API availability depends on the Premiere release and the integrated UXP version. Check the exact host version in UXP Developer Tool before relying on newer APIs.
 
-## Interaction decision
+## Implemented using Adobe sample patterns
 
-The intended Ctrl + right mouse button global gesture is **not implemented**. The published docs reviewed for this foundation establish commands and panels, but do not establish a supported global mouse-hook API for this gesture. The current UI is therefore an in-panel interaction prototype, not a global overlay.
+- `Project.getActiveProject()`
+- `Project.getActiveSequence()`
+- Sequence video/audio track counts, end time, settings, and player position.
+- `Project.lockedAccess()` and `Project.executeTransaction()` for adding a sequence comment marker.
+- `Exporter.exportSequenceFrame()` for current-frame PNG export.
+- UXP local file picker for reading a .cube LUT text file.
+- Active project `save()`.
 
-A host-compatible activation mechanism must be selected only after testing in the actual target Premiere build. Do not claim the radial menu can intercept mouse input outside its own panel.
+These calls follow patterns in Adobe's official Premiere UXP sample repository. They still require validation on the target local Premiere build.
 
-## Feature status
+## Gesture limitation
 
+The global Ctrl + right mouse button gesture is not implemented. This panel does not intercept global mouse input or register unsupported keyboard shortcuts. The current supported activation path is the Premiere UXP panel.
+
+## Studio status
 | Feature | Status | Notes |
 |---|---|---|
-| UXP manifest foundation | Prototype | Manifest v5; test in UXP Developer Tool and Premiere |
-| Panel entrypoint | Prototype | Requires host loading test |
-| Eight-tool radial UI | Prototype | UI selection only |
-| Ctrl + right-click global gesture | Not Yet Implemented | No supported API verified |
-| AI Mask processing | Not Yet Implemented | Requires a real segmentation/tracking engine and supported integration |
-| Color / LUT / Sequence / Matte / Effects / Audio / Export actions | Not Yet Implemented | Must be mapped to documented Premiere APIs before implementation |
+| Project connection | Working in code; local test required | Active project name |
+| Sequence inspection | Working in code; local test required | FPS, track counts, duration |
+| Add playhead marker | Working in code; local test required | Premiere transaction |
+| Save project | Working in code; local test required | Explicit button |
+| Export current frame PNG | Working in code; local test required | Uses Premiere Exporter |
+| LUT file inspection | Working in code; local test required | Reads .cube metadata only |
+| Lumetri grading automation | Not Yet Implemented | No clip color changes |
+| LUT application | Not Yet Implemented | Inspection only |
+| Matte/effects/audio automation | Prototype | No changes applied |
+| AI Mask | Requires External Engine | No segmentation model connected |
+| Full sequence export | Not Yet Implemented | Needs preset and export workflow |
+| Global radial shortcut | Not Yet Implemented | No verified global hook |
 
-## Release gate
-
-Do not call this release-ready until the manifest is accepted by the target host and each claimed workflow has been exercised in Premiere with real project data.
+## References
+- https://developer.adobe.com/premiere-pro/uxp/resources/fundamentals/apis/
+- https://developer.adobe.com/premiere-pro/uxp/resources/fundamentals/dom-apis/
+- https://github.com/AdobeDocs/uxp-premiere-pro-samples
