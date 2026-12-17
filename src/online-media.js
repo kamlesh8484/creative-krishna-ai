@@ -19,7 +19,7 @@
     "image/jpeg":".jpg","image/png":".png","image/webp":".webp","image/gif":".gif","image/tiff":".tif",
     "audio/mpeg":".mp3","audio/wav":".wav","audio/x-wav":".wav","audio/mp4":".m4a","audio/aac":".aac"
   };
-  const ALLOWED=new Set(Object.keys(TYPES));
+  const ALLOWED=new Set(Object.keys(TYPES));\n  const SAFE_EXTENSIONS=new Set(Object.values(TYPES));
   function byId(id){return document.getElementById(id);}
   function report(message,kind){
     const out=byId("online-media-status");
@@ -98,7 +98,7 @@
     if(!bin)throw new Error("Bin creation was accepted, but the new bin could not be found.");
     return bin;
   }
-  async function downloadAndImport(){
+  async function importOfficialDownloads(){\n    if(!fs)throw new Error("UXP file storage is unavailable.");\n    if(!destinationFolder||!mediaFolder)await restoreDestination();\n    if(!mediaFolder)throw new Error("Choose the folder containing your Premiere project first.");\n    const project=await premiere.Project.getActiveProject();\n    if(!project||!project.path)throw new Error("Open and save your Premiere project first.");\n    const selected=await fs.getFileForOpening({allowMultiple:true});\n    if(!selected)return;\n    const files=Array.isArray(selected)?selected:[selected];\n    const paths=[];\n    for(const source of files){\n      const ext=("."+String(source.name).split(".").pop()).toLowerCase();\n      if(!SAFE_EXTENSIONS.has(ext)){report("Skipped unsupported file: "+source.name,"warn");continue;}\n      const copy=await source.copyTo(mediaFolder,{overwrite:false});\n      paths.push(copy.nativePath);\n    }\n    if(!paths.length)throw new Error("No supported media files were selected.");\n    const bin=await getOrCreateBin(project);\n    const imported=await project.importFiles(paths,true,bin,false);\n    if(imported===false)throw new Error("Files were copied, but Premiere did not import them. Import them manually from the Creative Krishna Media folder.");\n    report("Copied and imported "+paths.length+" media file(s) into the Creative Krishna Media bin.","success");\n  }\n  async function downloadAndImport(){
     const button=byId("online-media-download");
     const raw=byId("online-media-url").value;
     const url=safeUrl(raw);
@@ -113,10 +113,10 @@
     if(!premiere||!premiere.Project)throw new Error("Premiere Pro API is unavailable.");
     button.disabled=true;button.textContent="Downloading…";
     try{
-      const response=await fetch(url.href,{method:"GET",credentials:"omit",redirect:"follow"});
+      const project=await premiere.Project.getActiveProject();\n      if(!project||!project.path)throw new Error("Open and save your Premiere project before downloading online media.");\n      const response=await fetch(url.href,{method:"GET",credentials:"omit",redirect:"follow"});
       if(!response.ok)throw new Error("Download server returned HTTP "+response.status+".");
       const contentType=(response.headers.get("content-type")||"").split(";")[0].trim().toLowerCase();
-      if(!ALLOWED.has(contentType))throw new Error("The URL did not return a supported direct media file. Detected content type: "+(contentType||"unknown")+".");
+      const ext=extensionFrom(url,contentType);\n      if(!ALLOWED.has(contentType)&&!((contentType==="application/octet-stream"||contentType==="application/force-download")&&ext))throw new Error("The URL did not return a supported direct media file. Detected content type: "+(contentType||"unknown")+".");
       const length=Number(response.headers.get("content-length")||0);
       const maxBytes=1024*1024*1024;
       if(length>maxBytes)throw new Error("File is larger than the 1 GB safety limit.");
@@ -125,7 +125,7 @@
       if(data.byteLength>maxBytes)throw new Error("File is larger than the 1 GB safety limit.");
       const disposition=response.headers.get("content-disposition")||"";
       const serverName=(disposition.match(/filename\*?=(?:UTF-8''|\")?([^;\"\n]+)/i)||[])[1];
-      const urlName=decodeURIComponent(url.pathname.split("/").pop()||"online-media");
+      let urlName=url.pathname.split("/").pop()||"online-media";\n      try{urlName=decodeURIComponent(urlName);}catch(_){}
       let name=cleanName(serverName?decodeURIComponent(serverName.replace(/^\"|\"$/g,"")):urlName);
       const ext=extensionFrom(url,contentType);
       if(!ext)throw new Error("Could not identify a supported media extension.");
@@ -147,7 +147,7 @@
     const tab=document.querySelector('[data-feature="online-media"]');
     if(!tab)return;
     byId("online-media-choose-folder").addEventListener("click",()=>chooseDestination().catch(e=>report(e.message,"error")));
-    byId("online-media-download").addEventListener("click",()=>downloadAndImport().catch(e=>report(e.message,"error")));
+    byId("online-media-download").addEventListener("click",()=>downloadAndImport().catch(e=>report(e.message,"error")));\n    byId("online-media-local-import").addEventListener("click",()=>importOfficialDownloads().catch(e=>report(e.message,"error")));
     byId("online-media-url").addEventListener("keydown",event=>{if(event.key==="Enter")downloadAndImport().catch(e=>report(e.message,"error"));});
     restoreDestination();
   }
