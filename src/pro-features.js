@@ -228,6 +228,7 @@
   }
   function bind(id,fn){const node=document.getElementById(id);if(node)node.addEventListener("click",()=>Promise.resolve(fn()).catch(e=>note(e.message,"error")));}
   function initFeatureSuite() {
+    window.CKProHistory = recordHistory;
     initTabs();
     renderWeddingChecklist();
     updateWheel();
