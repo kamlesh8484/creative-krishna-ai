@@ -22,11 +22,13 @@ jobs:
         run: |
           node --check src/main.js
           node --check src/pro-features.js
+          node --check src/online-media.js
       - name: Check required project files
         run: |
           test -f index.html
           test -f src/main.js
           test -f src/pro-features.js
+          test -f src/online-media.js
           test -f styles/studio.css
           test -f docs/COMPATIBILITY.md
           test -f docs/ROADMAP.md
