@@ -201,7 +201,8 @@
     if(!folder||!folder.isFolder)throw new Error("Backup folder permission is no longer valid. Choose it again.");
     const saved=await project.save();
     if(saved===false)throw new Error("Premiere could not save the active project.");
-    const sourceUrl="file:"+project.path.replace(/\\/g,"/");
+    const normalizedPath=project.path.replace(/\\/g,"/");
+    const sourceUrl=/^[A-Za-z]:\\//.test(normalizedPath)?"file:///"+normalizedPath:"file:"+normalizedPath;
     const source=await fs.getEntryWithUrl(sourceUrl);
     const stamp=new Date().toISOString().replace(/[:.]/g,"-");
     const base=source.name.replace(/\.[^.]+$/,"");
