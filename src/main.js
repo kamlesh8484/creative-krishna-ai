@@ -234,7 +234,7 @@ if (uxp && uxp.entrypoints) {
     },
     commands: {
       aboutStudio() {
-        log("Creative Krishna AI – Pro Studio v0.3.0. Eight studios and seven professional workflow tools are available.");
+        log("Creative Krishna AI – Pro Studio v0.4.0. Open the About & Help tab for the complete feature guide, usage steps, supported formats and limitations.");
       }
     }
   });
