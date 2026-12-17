@@ -137,7 +137,8 @@
     button.disabled=true;button.textContent="Downloading…";
     try{
       const active=await premiere.Project.getActiveProject();
-      if(!active||!active.path)throw new Error("Open and save your Premiere project before downloading online media.");\n      const response=await fetch(url.href,{method:"GET",credentials:"omit",redirect:"follow"});
+      if(!active||!active.path)throw new Error("Open and save your Premiere project before downloading online media.");
+      const response=await fetch(url.href,{method:"GET",credentials:"omit",redirect:"follow"});
       if(!response.ok)throw new Error("Download server returned HTTP "+response.status+".");
       const contentType=(response.headers.get("content-type")||"").split(";")[0].trim().toLowerCase();
       const ext=extensionFrom(url,contentType);
@@ -152,9 +153,10 @@
       const serverName=(disposition.match(/filename\*?=(?:UTF-8''|\")?([^;\"\n]+)/i)||[])[1];
       let urlName=url.pathname.split("/").pop()||"online-media";
       try{urlName=decodeURIComponent(urlName);}catch(_){}
-      let name=cleanName(serverName?decodeURIComponent(serverName.replace(/^\"|\"$/g,"")):urlName);
-      const ext=extensionFrom(url,contentType);
-      if(!ext)throw new Error("Could not identify a supported media extension.");
+      let decodedServerName=serverName;
+      try{if(decodedServerName)decodedServerName=decodeURIComponent(decodedServerName.replace(/^\"|\"$/g,""));}catch(_){}
+      let name=cleanName(decodedServerName||urlName);
+      if(!ext||!SAFE_EXTENSIONS.has(ext))throw new Error("Could not identify a supported media extension.");
       if(!name.toLowerCase().endsWith(ext))name=name.replace(/\.[^.]+$/,"")+ext;
       const file=await mediaFolder.createFile(name,{overwrite:false});
       const formats=uxp.storage.formats;
