@@ -60,8 +60,8 @@
   }
   function assertProjectFolder(project,folder){
     if(!project||!project.path||!folder||!folder.nativePath)throw new Error("Save the active Premiere project and select its containing folder.");
-    const expected=project.path.replace(/\\/g,"/").replace(/\\/[^/]*$/,"").replace(/\\/$/,"").toLowerCase();
-    const actual=folder.nativePath.replace(/\\/g,"/").replace(/\\/$/,"").toLowerCase();
+    const expected=project.path.replace(/\\/g,"/").replace(/\/[^/]*$/,"").replace(/\/$/,"").toLowerCase();
+    const actual=folder.nativePath.replace(/\\/g,"/").replace(/\/$/,"").toLowerCase();
     if(expected!==actual)throw new Error("Select the exact folder containing the active .prproj file so downloaded media stays beside the project.");
   }
   async function chooseDestination(){
