@@ -80,6 +80,7 @@ function log(message, kind = "info") {
   p.className = "log-line " + kind;
   p.textContent = new Date().toLocaleTimeString() + "  " + message;
   host.prepend(p);
+  if (typeof window !== "undefined" && typeof window.CKProHistory === "function") window.CKProHistory(message, kind);
 }
 function setHost(connected, message) {
   el("host-dot").classList.toggle("connected", connected);
@@ -233,7 +234,7 @@ if (uxp && uxp.entrypoints) {
     },
     commands: {
       aboutStudio() {
-        log("Creative Krishna AI – Pro Studio v0.2.0. Eight focused editing studios are available.");
+        log("Creative Krishna AI – Pro Studio v0.3.0. Eight studios and seven professional workflow tools are available.");
       }
     }
   });
