@@ -1,6 +1,6 @@
 # Product Roadmap
 
-## Development build 0.3.0
+## Development build 0.4.0
 - [x] Project and active sequence connection.
 - [x] Sequence metadata inspection and marker creation.
 - [x] Save project and export current frame PNG.
@@ -13,8 +13,8 @@
 - [x] Auto Backup (save + copy the active .prproj to a selected folder; panel-session timer).
 - [x] Undo History (plugin action log; Premiere remains the undo authority).
 
-## Remaining engineering work
-1. Validate all current UXP DOM and file-system calls in Premiere Pro on macOS and Windows.
+- [x] Online Media Importer for permitted direct HTTPS media links, project-adjacent storage, and Premiere Project Bin import.\n\n## Remaining engineering work
+1. Validate online media downloads, destination folder access, bin creation, and import behavior on Premiere Pro 25.6+; CORS varies by host.\n2. Validate all current UXP DOM and file-system calls in Premiere Pro on macOS and Windows.
 2. Add clip-level timeline inspection only after verifying documented TrackItem APIs and safe iteration patterns.
 3. Integrate an explicitly configured AI provider for true generative editing assistance, with user consent and credentials stored securely.
 4. Add rendered before/after image preview only if a supported, reliable frame retrieval/render API is confirmed.
