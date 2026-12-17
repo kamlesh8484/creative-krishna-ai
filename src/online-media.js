@@ -58,10 +58,19 @@
     const match=path.match(/\.(mp4|mov|m4v|webm|avi|mkv|jpg|jpeg|png|webp|gif|tif|tiff|mp3|wav|m4a|aac)$/);
     return match?("."+match[1].replace("jpeg","jpg").replace("tiff","tif")):"";
   }
+  function assertProjectFolder(project,folder){
+    if(!project||!project.path||!folder||!folder.nativePath)throw new Error("Save the active Premiere project and select its containing folder.");
+    const expected=project.path.replace(/\\/g,"/").replace(/\\/[^/]*$/,"").replace(/\\/$/,"").toLowerCase();
+    const actual=folder.nativePath.replace(/\\/g,"/").replace(/\\/$/,"").toLowerCase();
+    if(expected!==actual)throw new Error("Select the exact folder containing the active .prproj file so downloaded media stays beside the project.");
+  }
   async function chooseDestination(){
     if(!fs)throw new Error("UXP file storage is unavailable.");
+    const project=await premiere.Project.getActiveProject();
+    if(!project||!project.path)throw new Error("Open and save your Premiere project before selecting its folder.");
     const chosen=await fs.getFolder();
     if(!chosen)return;
+    assertProjectFolder(project,chosen);
     destinationFolder=chosen;
     destinationToken=await fs.createPersistentToken(chosen);
     try{localStorage.setItem(SETTINGS_KEY,destinationToken);}catch(_){}
@@ -105,6 +114,7 @@
     if(!mediaFolder)throw new Error("Choose the folder containing your Premiere project first.");
     const project=await premiere.Project.getActiveProject();
     if(!project||!project.path)throw new Error("Open and save your Premiere project first.");
+    assertProjectFolder(project,destinationFolder);
     const selected=await fs.getFileForOpening({allowMultiple:true});
     if(!selected)return;
     const files=Array.isArray(selected)?selected:[selected];
@@ -138,6 +148,7 @@
     try{
       const active=await premiere.Project.getActiveProject();
       if(!active||!active.path)throw new Error("Open and save your Premiere project before downloading online media.");
+      assertProjectFolder(active,destinationFolder);
       const response=await fetch(url.href,{method:"GET",credentials:"omit",redirect:"follow"});
       if(!response.ok)throw new Error("Download server returned HTTP "+response.status+".");
       const contentType=(response.headers.get("content-type")||"").split(";")[0].trim().toLowerCase();
