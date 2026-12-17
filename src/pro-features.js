@@ -29,8 +29,8 @@
   let currentProject = null;
 
   function loadSettings() {
-    try { return Object.assign({order:DEFAULT_ORDER.slice(),labels:{},weddingChecks:{},backupEnabled:false,backupMinutes:10}, JSON.parse(localStorage.getItem(KEY)||"{}")); }
-    catch (_) { return {order:DEFAULT_ORDER.slice(),labels:{},weddingChecks:{},backupEnabled:false,backupMinutes:10}; }
+    try { return Object.assign({order:DEFAULT_ORDER.slice(),labels:{},weddingChecks:{},backupEnabled:false,backupMinutes:10,wheelShortcut:null}, JSON.parse(localStorage.getItem(KEY)||"{}")); }
+    catch (_) { return {order:DEFAULT_ORDER.slice(),labels:{},weddingChecks:{},backupEnabled:false,backupMinutes:10,wheelShortcut:null}; }
   }
   function persist() { try { localStorage.setItem(KEY, JSON.stringify(settings)); } catch (e) { note("Could not persist settings: "+e.message,"error"); } }
   function note(message, kind) {
@@ -183,6 +183,54 @@
     settings.order=DEFAULT_ORDER.slice();settings.labels={};updateWheel();
     note("Radial wheel restored to default layout.","success");
   }
+  let waitingForWheelShortcut = false;
+  function shortcutLabel(shortcut) {
+    if(!shortcut)return "Not set";
+    return [shortcut.ctrl?"Ctrl":null,shortcut.alt?"Alt":null,shortcut.shift?"Shift":null,shortcut.meta?"Cmd":null,shortcut.key].filter(Boolean).join(" + ");
+  }
+  function renderWheelShortcut() {
+    const state=document.getElementById("wheel-shortcut-state");
+    if(state)state.textContent=shortcutLabel(settings.wheelShortcut);
+  }
+  function cycleWheelStudio() {
+    const current=selectedWheelKey(),index=settings.order.indexOf(current);
+    const next=settings.order[(index+1+settings.order.length)%settings.order.length];
+    const button=document.querySelector('.radial-wheel .nav-item[data-studio="'+next+'"]');
+    if(button)button.click();
+  }
+  function initWheelShortcut() {
+    const capture=document.getElementById("wheel-shortcut-capture");
+    const clear=document.getElementById("wheel-shortcut-clear");
+    if(capture)capture.addEventListener("click",()=>{
+      waitingForWheelShortcut=true;
+      capture.textContent="Press a key…";
+      document.getElementById("wheel-shortcut-state").textContent="Waiting for key combination";
+    });
+    if(clear)clear.addEventListener("click",()=>{
+      settings.wheelShortcut=null;persist();renderWheelShortcut();
+      if(capture)capture.textContent="Set shortcut key";
+      note("Radial wheel shortcut cleared.","success");
+    });
+    window.addEventListener("keydown",event=>{
+      if(waitingForWheelShortcut){
+        if(["Control","Alt","Shift","Meta"].includes(event.key))return;
+        event.preventDefault();event.stopPropagation();
+        settings.wheelShortcut={key:event.key.toLowerCase(),ctrl:event.ctrlKey,alt:event.altKey,shift:event.shiftKey,meta:event.metaKey};
+        waitingForWheelShortcut=false;persist();renderWheelShortcut();
+        if(capture)capture.textContent="Change shortcut key";
+        note("Radial wheel shortcut set: "+shortcutLabel(settings.wheelShortcut),"success");
+        return;
+      }
+      const shortcut=settings.wheelShortcut;
+      if(!shortcut)return;
+      const target=event.target;
+      if(target&&(/INPUT|TEXTAREA|SELECT/.test(target.tagName)||target.isContentEditable))return;
+      if(event.key.toLowerCase()!==shortcut.key||event.ctrlKey!==!!shortcut.ctrl||event.altKey!==!!shortcut.alt||event.shiftKey!==!!shortcut.shift||event.metaKey!==!!shortcut.meta)return;
+      event.preventDefault();cycleWheelStudio();
+    });
+    if(capture&&settings.wheelShortcut)capture.textContent="Change shortcut key";
+    renderWheelShortcut();
+  }
   async function chooseBackupFolder() {
     if(!fs)throw new Error("UXP file storage is unavailable.");
     const folder=await fs.getFolder();
@@ -245,6 +293,7 @@
     bind("wheel-cw",()=>moveWheel(1));
     bind("wheel-rename",renameWheel);
     bind("wheel-reset",restoreWheel);
+    initWheelShortcut();
     bind("choose-backup-folder",chooseBackupFolder);
     bind("backup-now",makeBackup);
     document.getElementById("backup-enabled").addEventListener("change",()=>toggleBackup().catch(e=>note(e.message,"error")));
