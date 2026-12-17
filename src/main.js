@@ -80,6 +80,7 @@ function log(message, kind = "info") {
   p.className = "log-line " + kind;
   p.textContent = new Date().toLocaleTimeString() + "  " + message;
   host.prepend(p);
+  if (typeof window !== "undefined" && typeof window.CKProHistory === "function") window.CKProHistory(message, kind);
 }
 function setHost(connected, message) {
   el("host-dot").classList.toggle("connected", connected);
