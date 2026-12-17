@@ -136,7 +136,7 @@
     if(!premiere||!premiere.Project)throw new Error("Premiere Pro API is unavailable.");
     button.disabled=true;button.textContent="Downloading…";
     try{
-      const response=await fetch(url.href,{method:"GET",credentials:"omit",redirect:"follow"});
+      const active=await premiere.Project.getActiveProject();\n      if(!active||!active.path)throw new Error("Open and save your Premiere project before downloading online media.");\n      const response=await fetch(url.href,{method:"GET",credentials:"omit",redirect:"follow"});
       if(!response.ok)throw new Error("Download server returned HTTP "+response.status+".");
       const contentType=(response.headers.get("content-type")||"").split(";")[0].trim().toLowerCase();
       const ext=extensionFrom(url,contentType);
