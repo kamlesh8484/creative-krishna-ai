@@ -1,6 +1,6 @@
 # Creative Krishna AI – Pro Studio
 
-Premiere Pro UXP panel for practical editing workflows. Development version **0.3.0**.
+Premiere Pro UXP panel for practical editing workflows. Development version **0.4.0**.
 
 ## Existing Premiere integrations
 - Connect to the active Premiere project and sequence.
@@ -22,7 +22,7 @@ Premiere Pro UXP panel for practical editing workflows. Development version **0.
 | Auto Backup | Saves the active project and copies the real .prproj file to a chosen folder; optional timer. | Timer runs only while the plugin panel is loaded. Requires a saved project and valid folder permission. |
 | Undo History | Records plugin actions during the current panel session. | Premiere owns undo. Use Cmd/Ctrl+Z in Premiere; this panel does not invoke or simulate undo. Marker creation is a native Premiere transaction. |
 
-## Studio status
+## Online Media Downloader & Project Bin Importer (0.4.0)\n- Accepts direct HTTPS media-file URLs for MP4, MOV, M4V, WEBM, AVI, MKV, JPG, PNG, WEBP, GIF, TIFF, MP3, WAV, M4A, and AAC where the server permits direct access and UXP network/CORS rules allow it.\n- Saves downloaded files under `Creative Krishna Media` inside a folder the user selects (normally the folder containing the active `.prproj`).\n- Creates a matching `Creative Krishna Media` bin and imports the saved local file using Premiere `Project.importFiles()`.\n- 1 GB per-file safety limit; HTTPS only; MIME type allowlist.\n- Social platform page URLs are detected but not scraped or ripped. YouTube/Spotify/Pinterest/Instagram/Facebook/TikTok content must be downloaded/exported through official tools where the user owns or has rights to the media, then imported as a local file. Drive/Dropbox share pages may require an authorized direct-download URL.\n- UXP network access is declared as `all` because users may paste direct file URLs from arbitrary hosts. This is broad network permission; it is not permission to bypass a platform's restrictions.\n\n## Studio status
 - Sequence Studio: sequence metadata and marker creation.
 - Export Studio: save project and current-frame PNG export.
 - LUT Studio: .cube metadata inspection only.
