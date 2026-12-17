@@ -101,3 +101,6 @@ footer{display:flex;justify-content:space-between;gap:8px;margin-top:12px;color:
 #online-media-status.success{border-color:rgba(114,213,161,.35)}
 #online-media-status.error{border-color:rgba(230,105,105,.4);color:#ffc2c2}
 #online-media-status.warn{border-color:rgba(214,181,109,.35);color:#e8d5a7}
+
+/* Keep the complete panel vertically scrollable in the UXP viewport. */
+html{height:auto;min-height:100%;overflow-y:auto;overflow-x:hidden}body{height:auto;min-height:100vh;overflow-y:auto;overflow-x:hidden}.app-shell{min-height:100vh;padding-bottom:28px}.wheel-shortcut-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding:10px;border:1px solid var(--line);border-radius:9px;background:rgba(7,10,18,.25)}.wheel-shortcut-row .mini-label{margin:0}.wheel-shortcut-row .hint{margin:0;flex-basis:100%}#wheel-shortcut-state{color:#d6c18f}
