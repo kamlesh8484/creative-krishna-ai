@@ -233,7 +233,7 @@ if (uxp && uxp.entrypoints) {
     },
     commands: {
       aboutStudio() {
-        log("Creative Krishna AI – Pro Studio v0.2.0. Eight focused editing studios are available.");
+        log("Creative Krishna AI – Pro Studio v0.3.0. Eight studios and seven professional workflow tools are available.");
       }
     }
   });
