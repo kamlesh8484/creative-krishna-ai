@@ -16,7 +16,7 @@ Premiere Pro UXP panel for practical editing workflows. Development version **0.
 | AI Editing Copilot | Deterministic suggestions from active-sequence metadata. | Rule-based; no generative AI provider is connected. |
 | Wedding Film Studio | Seven-stage wedding film checklist with local persistence. | Planning tool; it does not auto-edit footage. |
 | Smart Timeline Assistant | Reads sequence duration, frame rate, and audio/video track counts. | Does not inspect individual clips or detect gaps. |
-| Custom Radial Wheel | Reorders eight studios and renames segments. | In-panel click navigation only; no global Ctrl+right-click hook. |
+| Custom Radial Wheel | Reorders eight studios, renames segments, and supports an optional configurable keyboard shortcut to cycle studios. | Shortcut works while the plugin panel has focus and focus is outside text fields; it is not a system-wide shortcut. |
 | Before / After Preview | Captures two playhead positions and jumps between them. | Timeline A/B navigation, not split-screen rendering. |
 | Auto Backup | Saves and copies the real .prproj file to a chosen folder. | Timer runs only while the panel is loaded. |
 | Undo History | Records plugin actions during the current panel session. | Premiere owns undo; use Cmd/Ctrl+Z. |
